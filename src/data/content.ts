@@ -69,5 +69,4 @@ export const CONTACT = {
   email: 'samrrakhalid2005@gmail.com',
   github: 'https://github.com/samrrakhalid25',
   githubLabel: 'github.com/samrrakhalid25',
-  phone: '+92 316 2583914',
 };

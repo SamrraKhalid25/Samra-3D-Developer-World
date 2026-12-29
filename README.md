@@ -53,6 +53,6 @@ See [ARCHITECTURE.md](./ARCHITECTURE.md) for the scene graph, full 0→100% came
 
 ## Contact
 
-**Samra Khalid** · [samrrakhalid2005@gmail.com](mailto:samrrakhalid2005@gmail.com) · [GitHub](https://github.com/samrrakhalid25) · +92 316 2583914
+**Samra Khalid** · [samrrakhalid2005@gmail.com](mailto:samrrakhalid2005@gmail.com) · [GitHub](https://github.com/samrrakhalid25)
 
 © 2026 Samra Khalid. All Rights Reserved.

@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { ArrowUpRight, Github, Mail, Phone, RotateCcw, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Github, Mail, RotateCcw, Sparkles } from 'lucide-react';
 import { CONTACT, PROJECTS, SKILLS, STAGES } from '../data/content';
 
 interface HudProps {
@@ -132,7 +132,6 @@ export function Hud({ activeStage, onJump, onRestart, reducedMotion }: HudProps)
               <div className="terminal-links">
                 <a href={`mailto:${CONTACT.email}`}><small><Mail size={11} /> EMAIL</small><strong>{CONTACT.email}</strong><span>↗</span></a>
                 <a href={CONTACT.github} target="_blank" rel="noopener noreferrer"><small><Github size={11} /> GITHUB</small><strong>{CONTACT.githubLabel}</strong><span>↗</span></a>
-                <a href={`tel:+923162583914`}><small><Phone size={11} /> PHONE</small><strong>{CONTACT.phone}</strong><span>↗</span></a>
               </div>
               <p className="terminal-boot terminal-status">&gt; handshake: <b>established</b> &nbsp;·&nbsp; status: <b>open to collaborations</b></p>
               <p className="terminal-prompt"><span className="prompt">samra@dev-studio:~$</span> <span className="caret" /></p>
