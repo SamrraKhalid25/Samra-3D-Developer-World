@@ -7,7 +7,7 @@
 ## 1. Scene Graph (single persistent WebGL canvas)
 
 ```
-<Canvas> (shadows, adaptive dpr, ACESFilmic tone mapping)
+<Canvas> (no shadows, fixed dpr 1, ACESFilmic tone mapping, ~60 FPS demand governor)
 ├── Atmosphere          color #050609, animated fogExp2, ambient + hemisphere + key/spot lights
 ├── CameraRig           GSAP ScrollTrigger timeline -> camera.position, lookAt target, fov, roll
 ├── DigitalVoid         neon grid plane, 3 parallax particle layers, 34 code-glyph sprites, portal rings
@@ -37,7 +37,7 @@
 | 62–82% | 04 Projects | `(0.2,1.76,1.15) → (0.1,2.05,2.45) → (0.35,1.95,1.35)` | `(0.35, 2.0, -2.1)` | 52→47 | Pull back into 3-panel floating billboard gallery, then push in |
 | 82–100% | 05 Contact Terminal | `(0.35,1.95,1.35) → (0.35,1.68,-0.05)` | `(0.35, 1.68, -2.75)` | 40→34 | Cinematic zoom into main monitor terminal + glowing backdrop |
 
-`GSAP ScrollTrigger` uses `scrub: 0.9` + `gsap.ticker.lagSmoothing(0)` so the camera stays in sync even on low-FPS devices. Mouse pointer adds subtle independent perspective offset; scroll progress drives per-layer parallax, fog, light intensities, vignette and HUD scrim.
+`Lenis` provides inertial smooth scrolling on the same `gsap.ticker` as `GSAP ScrollTrigger` (`scrub: true`, `lagSmoothing(0)`), so wheel input, HUD and camera eased 1:1 with zero lag. Mouse pointer adds subtle independent perspective offset; scroll progress drives per-layer parallax, fog, light intensities, vignette and HUD scrim.
 
 ## 3. Progressive Build Order
 1. Project scaffold + design tokens + scroll track / HUD shell.

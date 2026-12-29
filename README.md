@@ -21,6 +21,7 @@ A scroll-driven, cinematic **3D developer workspace** built as a standalone expe
 - **Tailwind CSS** for the HUD overlay
 - **Three.js** + **React Three Fiber** + **Drei** for procedural 3D geometry, PBR materials, instancing and lighting
 - **GSAP + ScrollTrigger** for the continuous camera timeline (`scrub: true`, `lagSmoothing(0)`)
+- **Lenis** for inertial smooth scrolling, driven on the same GSAP ticker (disabled for `prefers-reduced-motion`)
 - **Lucide React** icons
 
 All screen textures (code editor, terminal, holograms, project previews, glyphs, code rain, neon sign) are generated at runtime with Canvas2D — no flat image substitutes for 3D objects.

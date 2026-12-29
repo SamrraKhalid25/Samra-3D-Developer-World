@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Lenis from 'lenis';
 import { World } from './scene/World';
 import { Hud } from './components/Hud';
 import { STAGES } from './data/content';
@@ -12,6 +13,7 @@ export default function App() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [activeStage, setActiveStage] = useState(0);
   const stageRef = useRef(0);
+  const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -31,6 +33,23 @@ export default function App() {
     }
 
     gsap.ticker.lagSmoothing(0);
+
+    // Inertial smooth scroll driven by the same GSAP ticker as the camera/HUD.
+    let lenis: Lenis | null = null;
+    const tickLenis = (time: number) => lenis?.raf(time * 1000);
+    if (!worldState.reducedMotion) {
+      lenis = new Lenis({
+        lerp: 0.085,
+        wheelMultiplier: 0.95,
+        smoothWheel: true,
+        syncTouch: false,
+        autoRaf: false,
+      });
+      lenisRef.current = lenis;
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(tickLenis);
+    }
+
     const { cam, layers } = worldState;
 
     const tl = gsap.timeline({
@@ -120,6 +139,11 @@ export default function App() {
 
     return () => {
       gsap.ticker.remove(syncDom);
+      if (lenis) {
+        gsap.ticker.remove(tickLenis);
+        lenis.destroy();
+        lenisRef.current = null;
+      }
       tl.scrollTrigger?.kill();
       tl.kill();
       window.removeEventListener('resize', onResize);
@@ -127,17 +151,22 @@ export default function App() {
     };
   }, []);
 
-  const jump = useCallback((stage: number) => {
-    const p = STAGES[stage]?.mid ?? 0;
-    window.scrollTo({
-      top: p * (document.documentElement.scrollHeight - window.innerHeight),
-      behavior: worldState.reducedMotion ? 'auto' : 'smooth',
-    });
+  const scrollToProgress = useCallback((p: number) => {
+    const top = p * (document.documentElement.scrollHeight - window.innerHeight);
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(top, { duration: 1.35 });
+    } else {
+      window.scrollTo({ top, behavior: worldState.reducedMotion ? 'auto' : 'smooth' });
+    }
   }, []);
 
+  const jump = useCallback((stage: number) => {
+    scrollToProgress(STAGES[stage]?.mid ?? 0);
+  }, [scrollToProgress]);
+
   const restart = useCallback(() => {
-    window.scrollTo({ top: 0, behavior: worldState.reducedMotion ? 'auto' : 'smooth' });
-  }, []);
+    scrollToProgress(0);
+  }, [scrollToProgress]);
 
   return (
     <div ref={trackRef} className="relative w-full" style={{ height: '600vh' }}>

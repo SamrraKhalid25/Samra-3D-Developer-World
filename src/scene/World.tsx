@@ -11,7 +11,7 @@ import { LightingFX } from './LightingFX';
 import { HoloLayer } from './HoloLayer';
 import { EndingFX } from './EndingFX';
 
-// HUD/scroll run at full display rate; 3D renders at a capped 30 FPS to stay smooth on integrated GPUs.
+// Render 3D at up to 60 FPS (in lockstep with Lenis + GSAP) so scroll and camera never step.
 function FrameGovernor() {
   const invalidate = useThree((s) => s.invalidate);
   useEffect(() => {
@@ -23,12 +23,12 @@ function FrameGovernor() {
         if (settle > 0) { settle--; invalidate(); }
         return;
       }
-      if (now - last >= 32) {
+      if (now - last >= 15) {
         last = now;
         invalidate();
       }
     };
-    const onScroll = () => { settle = 6; invalidate(); };
+    const onScroll = () => { settle = 8; invalidate(); };
     gsap.ticker.add(tick);
     window.addEventListener('scroll', onScroll, { passive: true });
     invalidate();
