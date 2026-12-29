@@ -82,21 +82,21 @@ export function EndingFX() {
   return (
     <group ref={root} position={[0.35, 1.68, -2.9]} visible={false}>
       <mesh position={[0, 0, -0.35]}>
-        <planeGeometry args={[9, 6]} />
+        <planeGeometry args={[6.5, 4.4]} />
         <meshBasicMaterial ref={nebulaRef} map={glow} color="#7c4dff" transparent opacity={0} blending={THREE.AdditiveBlending} depthWrite={false} />
       </mesh>
       <mesh position={[-1.4, 0.7, -0.3]}>
-        <planeGeometry args={[6, 4]} />
+        <planeGeometry args={[4.6, 3.2]} />
         <meshBasicMaterial ref={cyanRef} map={glow} color="#00C8FF" transparent opacity={0} blending={THREE.AdditiveBlending} depthWrite={false} />
       </mesh>
       <mesh ref={rainMesh} position={[0, 0, -0.15]}>
-        <planeGeometry args={[7.5, 5]} />
+        <planeGeometry args={[5.6, 3.8]} />
         <meshBasicMaterial ref={rainRef} map={rainTex} transparent opacity={0} blending={THREE.AdditiveBlending} depthWrite={false} />
       </mesh>
 
       {[0xb18cff, 0x00C8FF, 0xFF8A72].map((c, i) => (
         <mesh key={i} ref={(m) => { if (m) halos.current[i] = m; }} rotation={[0, 0, i * 0.5]}>
-          <torusGeometry args={[1.65 + i * 0.32, 0.012, 8, 72]} />
+          <torusGeometry args={[1.65 + i * 0.32, 0.012, 6, 48]} />
           <meshBasicMaterial color={c} transparent opacity={0} blending={THREE.AdditiveBlending} depthWrite={false} />
         </mesh>
       ))}

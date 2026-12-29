@@ -100,36 +100,63 @@ export function codeScreenTexture(title: string, accent: string, seed = 1): THRE
 }
 
 export function terminalScreenTexture(): THREE.CanvasTexture {
+  // Complementary uplink telemetry — the readable contact card lives once in the HUD.
   const [c, ctx] = makeCanvas(768, 432);
   ctx.fillStyle = '#060917';
   ctx.fillRect(0, 0, 768, 432);
-  ctx.fillStyle = 'rgba(155,92,255,0.06)';
-  ctx.fillRect(0, 0, 768, 432);
-  for (let y = 0; y < 432; y += 28) {
+  ctx.fillStyle = '#0b1126';
+  ctx.fillRect(0, 0, 768, 36);
+  ctx.fillStyle = '#9B5CFF';
+  ctx.fillRect(0, 35, 768, 1);
+  ctx.font = '700 12px monospace';
+  ctx.fillStyle = '#c4b5fd';
+  ctx.fillText('SAMRA // UPLINK TELEMETRY', 22, 23);
+  ctx.fillStyle = '#7ef7c0';
+  ctx.beginPath();
+  ctx.arc(726, 18, 5, 0, Math.PI * 2);
+  ctx.fill();
+
+  for (let y = 52; y < 432; y += 26) {
     ctx.fillStyle = 'rgba(0,200,255,0.04)';
     ctx.fillRect(0, y, 768, 1);
   }
-  ctx.font = '600 14px monospace';
+  for (let x = 40; x < 768; x += 40) {
+    ctx.fillStyle = 'rgba(155,92,255,0.03)';
+    ctx.fillRect(x, 36, 1, 396);
+  }
+
+  // Signal rings
+  ctx.strokeStyle = 'rgba(0,200,255,0.32)';
+  for (let i = 0; i < 4; i++) {
+    ctx.lineWidth = i === 0 ? 2 : 1;
+    ctx.beginPath();
+    ctx.arc(384, 186, 42 + i * 28, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.strokeStyle = '#9B5CFF';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  for (let x = 40; x < 728; x += 6) {
+    const y = 186 + Math.sin(x * 0.045) * 22 + Math.sin(x * 0.11) * 8;
+    if (x === 40) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+
+  // Spectrum bars
+  for (let i = 0; i < 44; i++) {
+    const h = 18 + Math.abs(Math.sin(i * 0.7)) * 56;
+    ctx.fillStyle = i % 3 === 0 ? 'rgba(0,200,255,0.65)' : 'rgba(155,92,255,0.55)';
+    ctx.fillRect(44 + i * 15.5, 386 - h, 9, h);
+  }
+
+  ctx.font = '600 12px monospace';
+  ctx.fillStyle = '#7ef7c0';
+  ctx.fillText('> handshake: established', 44, 92);
+  ctx.fillStyle = '#c4b5fd';
+  ctx.fillText('> channel: encrypted  ·  latency: 12ms', 44, 114);
   ctx.fillStyle = '#00C8FF';
-  ctx.fillText('samra@dev-studio:~$ cat hello.txt', 42, 66);
-  ctx.font = '700 34px "Space Grotesk", sans-serif';
-  ctx.fillStyle = '#F4F4FF';
-  ctx.fillText("Let's build something", 42, 140);
-  ctx.fillStyle = '#9B5CFF';
-  ctx.fillText('amazing together.', 42, 182);
-  ctx.font = '500 13px monospace';
-  ctx.fillStyle = '#94a3c8';
-  ctx.fillText('> handshake: established  ·  status: open to collaborations', 42, 222);
-  ['EMAIL  samrrakhalid2005@gmail.com', 'GITHUB github.com/samrrakhalid25', 'PHONE  +92 316 2583914'].forEach((s, i) => {
-    ctx.fillStyle = 'rgba(155,92,255,0.12)';
-    ctx.fillRect(42, 250 + i * 40, 684, 32);
-    ctx.strokeStyle = 'rgba(0,200,255,0.25)';
-    ctx.strokeRect(42, 250 + i * 40, 684, 32);
-    ctx.fillStyle = i === 0 ? '#00C8FF' : '#c4b5fd';
-    ctx.fillText(s, 58, 271 + i * 40);
-  });
-  ctx.fillStyle = '#00C8FF';
-  ctx.fillText('samra@dev-studio:~$ ▌', 42, 402);
+  ctx.fillText('> status: online  ·  node: dev-studio/2026', 44, 136);
   return toTexture(c);
 }
 

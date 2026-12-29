@@ -144,13 +144,12 @@ export function RoomShell() {
         <group position={[-2.35, 2.35, -4.58]}>
           <mesh>
             <planeGeometry args={[4.8, 3.3]} />
-            <meshPhysicalMaterial
+            <meshStandardMaterial
               color="#0d1b38"
               transparent
               opacity={0.14}
               roughness={0.05}
-              metalness={0.15}
-              transmission={0.2}
+              metalness={0.55}
               depthWrite={false}
             />
           </mesh>

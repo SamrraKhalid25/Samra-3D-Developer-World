@@ -5,7 +5,6 @@ import { worldState } from '../lib/state';
 import { softGlowTexture } from '../lib/textures';
 
 export function LightingFX() {
-  const roomFill = useRef<THREE.PointLight>(null);
   const purpleLight = useRef<THREE.PointLight>(null);
   const blueLight = useRef<THREE.PointLight>(null);
   const beamMats = useRef<THREE.MeshBasicMaterial[]>([]);
@@ -14,8 +13,7 @@ export function LightingFX() {
   useFrame((state) => {
     const L = worldState.layers;
     const t = state.clock.elapsedTime;
-    if (roomFill.current) roomFill.current.intensity = 0.15 + L.roomLight * 1.1;
-    if (purpleLight.current) purpleLight.current.intensity = 0.2 + L.roomLight * 1.5 + L.endingFx * 1.2;
+    if (purpleLight.current) purpleLight.current.intensity = 0.25 + L.roomLight * 1.8 + L.endingFx * 1.2;
     if (blueLight.current) blueLight.current.intensity = 0.1 + L.monitorLight * 1.15;
     beamMats.current.forEach((m, i) => {
       m.opacity = L.roomLight * (0.06 + (worldState.reducedMotion ? 0 : Math.sin(t * 0.5 + i * 1.7) * 0.012));
@@ -37,14 +35,13 @@ export function LightingFX() {
         castShadow={false}
       />
 
-      <pointLight ref={roomFill} position={[0, 3.2, 1]} color="#9B5CFF" distance={12} intensity={0.3} />
-      <pointLight ref={purpleLight} position={[-2.6, 2.8, -3.2]} color="#9B5CFF" distance={9} intensity={0.4} />
+      <pointLight ref={purpleLight} position={[-2.2, 3.0, -2.4]} color="#9B5CFF" distance={11} intensity={0.4} />
       <pointLight ref={blueLight} position={[0.35, 1.8, -1.9]} color="#00C8FF" distance={6} intensity={0.3} />
 
       {/* Volumetric ceiling light shafts */}
       {[-2.9, 0.4, 3.2].map((z, i) => (
         <mesh key={i} position={[0, 2.1, z]}>
-          <cylinderGeometry args={[2.2, 3.6, 4.2, 20, 1, true]} />
+          <cylinderGeometry args={[2.0, 3.2, 4.2, 12, 1, true]} />
           <meshBasicMaterial
             ref={(m) => { if (m) beamMats.current[i] = m; }}
             color={i === 1 ? '#00C8FF' : '#9B5CFF'}

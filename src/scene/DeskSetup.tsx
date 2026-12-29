@@ -68,7 +68,7 @@ function RGBTower() {
       </mesh>
       <mesh position={[0.275, 0.36, 0]}>
         <planeGeometry args={[0.62, 0.68]} />
-        <meshPhysicalMaterial color="#1b2350" transparent opacity={0.28} roughness={0.05} metalness={0.2} depthWrite={false} />
+        <meshStandardMaterial color="#1b2350" transparent opacity={0.28} roughness={0.05} metalness={0.6} depthWrite={false} />
       </mesh>
       {[-0.2, 0.05, 0.3].map((y, i) => (
         <group key={i} position={[0.29, y + 0.16, 0]} rotation={[0, Math.PI / 2, 0]}>
